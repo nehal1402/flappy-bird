@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flappy Bird AI — NEAT Evolution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- Header -->
+    <header id="site-header">
+      <div class="header-bird">🐦</div>
+      <div class="header-text">
+        <h1>FLAPPY BIRD <span class="accent">AI</span></h1>
+        <p class="subtitle">Neuroevolution · Genetic Algorithm · Neural Networks</p>
+      </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div id="main-content">
+
+      <!-- Left: Game Canvas -->
+      <div id="game-section">
+        <div class="canvas-wrapper">
+          <canvas id="gameCanvas" width="400" height="600"></canvas>
+
+          <!-- Overlay shown before training starts -->
+          <div id="game-overlay">
+            <div class="overlay-bird">🐦</div>
+            <h2 class="overlay-title">READY TO EVOLVE</h2>
+            <p class="overlay-desc">A population of <strong>100 birds</strong> will learn to play<br/>using neural networks &amp; genetic algorithms.</p>
+            <button id="startBtn" class="btn-primary">▶ START TRAINING</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Stats + Controls + Visualizers -->
+      <div id="stats-section">
+
+        <!-- Stat Cards -->
+        <div id="stats-panel">
+          <div class="stat-card" id="card-gen">
+            <span class="stat-label">Generation</span>
+            <span class="stat-value" id="stat-generation">—</span>
+          </div>
+          <div class="stat-card" id="card-alive">
+            <span class="stat-label">Alive</span>
+            <span class="stat-value" id="stat-alive">—</span>
+          </div>
+          <div class="stat-card" id="card-pipes">
+            <span class="stat-label">Best Pipes</span>
+            <span class="stat-value accent" id="stat-pipes">—</span>
+          </div>
+          <div class="stat-card" id="card-best">
+            <span class="stat-label">All-Time Best</span>
+            <span class="stat-value gold" id="stat-alltime">—</span>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div id="controls-panel">
+          <div class="control-group">
+            <span class="control-label">SPEED</span>
+            <div id="speed-buttons">
+              <button class="speed-btn active" data-speed="1">1×</button>
+              <button class="speed-btn" data-speed="5">5×</button>
+              <button class="speed-btn" data-speed="10">10×</button>
+              <button class="speed-btn" data-speed="50">50×</button>
+            </div>
+          </div>
+          <div class="control-group">
+            <span class="control-label">ACTION</span>
+            <button id="resetBtn" class="btn-danger">↺ RESET</button>
+          </div>
+        </div>
+
+        <!-- Neural Network Visualizer -->
+        <div class="panel" id="nn-panel">
+          <div class="panel-header">
+            <span class="panel-title">BEST BIRD NEURAL NET</span>
+            <span class="panel-badge" id="nn-badge">IDLE</span>
+          </div>
+          <canvas id="nnCanvas" width="320" height="270"></canvas>
+        </div>
+
+        <!-- Score History Chart -->
+        <div class="panel" id="chart-panel">
+          <div class="panel-header">
+            <span class="panel-title">SCORE HISTORY</span>
+            <span class="panel-badge" id="chart-badge">pipes / generation</span>
+          </div>
+          <canvas id="chartCanvas" width="320" height="140"></canvas>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>Built with Vanilla JS · NEAT-inspired Genetic Algorithm · Canvas 2D Rendering</p>
+    </footer>
+
+  </div>
+
+  <!-- Scripts (order matters: dependencies first) -->
+  <script src="js/config.js"></script>
+  <script src="js/neuralNetwork.js"></script>
+  <script src="js/population.js"></script>
+  <script src="js/bird.js"></script>
+  <script src="js/pipe.js"></script>
+  <script src="js/visualizer.js"></script>
+  <script src="js/game.js"></script>
+
+</body>
+</html>
